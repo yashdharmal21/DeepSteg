@@ -1,3 +1,4 @@
+import os
 import cv2
 import hashlib
 import mysql.connector
@@ -9,8 +10,8 @@ from PIL import Image, ImageChops
 try:
     conn = mysql.connector.connect(
         host="localhost",
-        user="root",
-        password="yash",
+        user=os.getenv("DEEPSTEG_DB_USER", "root"),
+        password=os.environ["DEEPSTEG_DB_PASSWORD"],
         database="deepsteg_db"
     )
     cursor = conn.cursor()
@@ -18,8 +19,6 @@ except mysql.connector.Error as err:
     print(f"❌ Database Connection Error: {err}")
     exit()
 
-# Image Path (Test with modified image)
-image_path = "C:/Users/yashd/OneDrive/Desktop/DeepSteg/data/test_images/IMG_5055.jpg"
 
 # Compute SHA-256 Hash
 def compute_hash(image_path):
@@ -61,33 +60,39 @@ def detect_deepfake(image_path):
     except Exception as e:
         return True  # Likely manipulated or AI-generated image
 
-# Compute Hash & Verify
-computed_hash = compute_hash(image_path)
-stored_hash = check_hash_in_db(computed_hash)
+if __name__ == "__main__":
+    import argparse
 
-print(f"🔍 Computed Hash: {computed_hash}")
+    parser = argparse.ArgumentParser(description="Check a local sample image")
+    parser.add_argument("image_path")
+    image_path = parser.parse_args().image_path
 
-if stored_hash:
-    print("✅ Image Verified! Hash Matched in DB.")
-else:
-    print("⚠️ WARNING: Image Hash NOT Found in DB!")
-    register_hash_in_db(computed_hash)
-    print(f"✅ New Image Registered! Hash Stored: {computed_hash}")
+    computed_hash = compute_hash(image_path)
+    stored_hash = check_hash_in_db(computed_hash)
 
-# Check for Edits (ELA)
-ela_result, ela_diff = error_level_analysis(image_path)
-if ela_result:
-    print(f"⚠️ Possible Forgery Detected (ELA) - Manipulation Score: {ela_diff}")
-else:
-    print("✅ No major edits detected (ELA)")
+    print(f"🔍 Computed Hash: {computed_hash}")
 
-# Check for DeepFake
-deepfake_detected = detect_deepfake(image_path)
-if deepfake_detected:
-    print("⚠️ WARNING: Image may be DeepFake or AI-manipulated!")
-else:
-    print("✅ No DeepFake detected.")
+    if stored_hash:
+        print("✅ Image Verified! Hash Matched in DB.")
+    else:
+        print("⚠️ WARNING: Image Hash NOT Found in DB!")
+        register_hash_in_db(computed_hash)
+        print(f"✅ New Image Registered! Hash Stored: {computed_hash}")
 
-# Close DB Connection
-cursor.close()
-conn.close()
+    # Check for Edits (ELA)
+    ela_result, ela_diff = error_level_analysis(image_path)
+    if ela_result:
+        print(f"⚠️ Possible Forgery Detected (ELA) - Manipulation Score: {ela_diff}")
+    else:
+        print("✅ No major edits detected (ELA)")
+
+    # Check for DeepFake
+    deepfake_detected = detect_deepfake(image_path)
+    if deepfake_detected:
+        print("⚠️ WARNING: Image may be DeepFake or AI-manipulated!")
+    else:
+        print("✅ No DeepFake detected.")
+
+    # Close DB Connection
+    cursor.close()
+    conn.close()
