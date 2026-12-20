@@ -15,8 +15,8 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 # Database Connection
 conn = mysql.connector.connect(
     host="localhost",
-    user="root",
-    password="yash",
+    user=os.getenv("DEEPSTEG_DB_USER", "root"),
+    password=os.environ["DEEPSTEG_DB_PASSWORD"],
     database="deepsteg_db"
 )
 cursor = conn.cursor()
