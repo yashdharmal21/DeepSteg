@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>DeepSteg • Image inspection lab</title>
+<meta name="description" content="Compare images, check file fingerprints and explore JPEG compression differences privately in your browser.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090f15;color:#f4f8fb;font:15px/1.55 system-ui,-apple-system,sans-serif;--green:#69efc1;--line:#293640;--muted:#a5b5c3}button,a,label{touch-action:manipulation}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 17px;border:1px solid #384855;border-radius:9px;background:#19242f;color:inherit;font:600 14px/1.4 system-ui;cursor:pointer}button:hover,.btn:hover{border-color:var(--green);color:var(--green)}button:disabled{opacity:.55;cursor:wait}.primary,.primary:hover{background:var(--green);color:#06261e;border-color:var(--green)}.primary:hover{background:#a6ffdc}:focus-visible{outline:3px solid #ffcb6b;outline-offset:4px}[hidden]{display:none!important}header,footer{border-bottom:1px solid var(--line)}main,nav,footer>div{width:min(1140px,92%);margin:auto}nav,.row,footer>div,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.spread,footer>div{justify-content:space-between}nav{padding:19px 0}nav a{font-size:14px;color:#cddae3}.logo{font-size:23px;letter-spacing:-1px;font-weight:720;color:white}.logo:hover{text-decoration:none}.logo svg{width:34px;color:var(--green)}.tag,.eyebrow,.label{color:var(--green);font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase}.tag{border:1px solid #245143;background:#0b2925;border-radius:30px;padding:6px 12px;font-size:10px}.tag:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:64px 0 52px}h1,h2,h3,p{margin:0}h1{font-size:clamp(44px,5.4vw,73px);letter-spacing:-.06em;line-height:1.03;margin:18px 0 22px}em{font-style:normal;color:var(--green)}p,.small,footer,dd{color:var(--muted)}.hero p{font-size:17px;max-width:470px}.hero .row{margin-top:28px}.box,.tile,details{background:#101923;border:1px solid var(--line);border-radius:16px;padding:23px}.box{box-shadow:0 22px 85px #0003}.small,footer{font-size:13px}.drop{width:100%;min-height:230px;flex-direction:column;background:radial-gradient(ellipse at 50% 38%,#14313380,transparent 70%),radial-gradient(#2c41494d 1px,transparent 1px) center /16px 16px,#0b141c;border:1px dashed #486469;border-radius:12px;gap:10px}.drop.over{border-color:var(--green);background:#113532}.drop svg{width:52px;color:var(--green);margin-bottom:5px}.drop strong{font-size:19px}.drop .small{font-weight:400}.choose{background:var(--green);color:#09271e;padding:10px 20px;border-radius:8px;margin-top:9px}.sample{display:flex;align-items:center;gap:14px;width:100%;text-align:left;justify-content:flex-start;margin-top:15px;padding:10px;background:#16222e}.sample canvas{width:78px;border-radius:5px}.sample span:last-child{margin-left:auto;color:var(--green);font-size:22px}.sample small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile h3{margin:15px 0 7px;font-size:18px}.tile p{font-size:14px}.tile{background:linear-gradient(125deg,#131d28,#0e171f)}details{margin:24px 0;background:transparent;padding:16px 20px}summary{cursor:pointer;font-weight:600}details p{margin-top:12px}footer{border:0;border-top:1px solid var(--line);margin-top:42px}footer>div{padding:22px 0}.top{padding:28px 0 18px}.top h2{letter-spacing:-1px;font-size:29px}.lab{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:16px}.lab .box{padding:18px;min-width:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.tabs button{border-color:transparent;background:transparent;color:var(--muted);padding:8px 11px}.tabs [aria-pressed=true]{color:var(--green);background:#12332f;border-color:#265249}.viewer{height:clamp(235px,40vw,435px);background:repeating-conic-gradient(#111b24 0 25%,#16212b 0 50%) 50% /22px 22px;display:grid;place-items:center;border-radius:9px;overflow:hidden}.viewer canvas{max-height:100%;max-width:100%;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}.note{margin-top:14px;color:#b8c9d4;font-size:14px}.label{color:#a3b9cd;font-size:11px}dl{margin:10px 0 20px}dl div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}dd{margin:0;text-align:right;overflow-wrap:anywhere;max-width:65%;color:white}code{display:block;overflow-wrap:anywhere;color:var(--green);background:#0b1219;padding:12px;margin:9px 0;border-radius:8px;font-size:13px}.tiny{font-size:13px;padding:8px 11px}.tools{margin-top:18px}.tools button{flex:1}.notice{color:#ffce8e;margin:12px 0}.scale{display:inline-block;width:105px;height:9px;background:linear-gradient(90deg,#090e20,#1d68bc,#37e0bf,#ffe469,#ff5837);border-radius:10px;margin:0 7px}input[type=range]{accent-color:var(--green);width:100%}.limits{margin-top:16px;padding:14px 18px;background:#19242d;border-radius:10px;font-size:14px}.file{overflow-wrap:anywhere}.muted{color:var(--muted)}#status:empty{display:none}
+@media(max-width:820px){.hero,.lab,.tiles{grid-template-columns:1fr}.hero{padding:31px 0;gap:25px}.hero h1{font-size:49px}.hero p{font-size:16px}.hero .row{margin-top:18px}.box,.tile,.lab .box{padding:14px}.tag{display:none}.drop{min-height:205px}.tabs button{font-size:13px;padding:7px}.sample canvas{width:62px}nav{padding:13px 0}.tile h3{margin:7px 0}.viewer{height:55vw;min-height:200px}.top{padding-top:17px}.tools button{flex:auto}.row{gap:8px}}
+</style></head><body>
+<header><nav><a href="./" class="logo row"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 14V4h10m14 0h10v10m0 12v10H27m-14 0H3V26"/><path d="m9 20 11-8 11 8-11 8Z"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>DeepSteg</a><div class="row"><span class="tag">On-device analysis</span><a href="#guide">How it works</a> · <a href="https://github.com/yashdharmal21/DeepSteg" rel="noreferrer">GitHub ↗</a></div></nav></header>
+<main><p role="status" id="status" class="notice"></p>
+<input id="pick" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="second" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<section id="home">
+<div class="hero"><div><div class="eyebrow">Image inspection lab</div><h1>Look closer.<br><em>See what changed.</em></h1><p>Check a file’s fingerprint, explore compression patterns and compare two images side by side.</p>
+<div class="row small"><em>✓</em> Your photos stay in this tab. No uploads or sign-in.</div></div>
+<div class="box"><button class="drop" id="drop"><svg viewBox="0 0 54 54" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"><rect x="4" y="6" width="45" height="41" rx="9"/><circle cx="17" cy="19" r="4"/><path d="m5 39 11-10 7 6 10-13 16 16"/></svg><strong>Drop an image here</strong><span class="small">JPG, PNG or WebP · Up to 15 MB</span><span class="choose">Choose image</span></button>
+<button class="sample" id="example"><canvas id="thumb" width="160" height="98"></canvas><span>Try a sample comparison<small>Two versions of a mountain sunset</small></span><span>→</span></button></div></div>
+<div class="tiles"><div class="tile"><span class="eyebrow">01 / Fingerprint</span><h3>Is it the same file?</h3><p>Match every byte with a SHA-256 fingerprint. Even a metadata edit changes the result.</p></div><div class="tile"><span class="eyebrow">02 / Heatmap</span><h3>Where does detail shift?</h3><p>See which areas change most when a preview is saved again as a JPEG.</p></div><div class="tile"><span class="eyebrow">03 / Compare</span><h3>What looks different?</h3><p>Slide between two versions and highlight changed pixels. Save a PDF for your notes.</p></div></div>
+</section>
+<section id="result" hidden><div class="spread top"><div><div class="eyebrow">Inspection results</div><h2 id="name" class="file"></h2></div><div class="row"><button id="clear">Clear</button><button class="primary" id="report">Download PDF ↓</button></div></div>
+<div class="lab"><div class="box"><div class="tabs" id="tabs"><button data-view="base">Original</button><button data-view="heat">Heatmap</button><button data-view="split">Compare</button><button data-view="diff">Differences</button></div>
+<div class="viewer"><canvas id="screen" aria-label="Image analysis preview"></canvas></div>
+<div id="slide" hidden><div class="spread small"><span>Original</span><span>Second image</span></div><input id="range" aria-label="Comparison divider" type="range" min="0" max="100" value="50"></div>
+<div id="legend" hidden class="small">Lower<span class="scale"></span>Higher difference</div><p class="note" id="caption"></p>
+<div class="row tools"><button id="compare">Add second image</button><button id="remove" hidden>Remove second</button><button id="next">New inspection</button></div><p class="note file" id="match"></p><code id="otherhash" hidden></code></div>
+<div class="box"><h3>Image details</h3><dl id="details"></dl><div class="spread"><span class="label">SHA-256 · Original file</span><button class="tiny" id="copy">Copy hash</button></div><code id="hash"></code><p id="known" class="small"></p><div class="row tools"><button id="remember" class="tiny">Remember fingerprint</button></div></div></div>
+<p class="limits">A bright region can come from detail, noise or compression. These measurements cannot establish whether an image is genuine, edited or AI-generated.</p>
+</section>
+<details id="guide"><summary>How it works &amp; privacy</summary><p><b>File check.</b> SHA-256 covers the complete original file. A match is strong evidence of identical file contents. No match says nothing about authenticity. Remembering a fingerprint saves only that hash in this browser’s local storage. Choose Forget on a remembered image to remove its hash.</p>
+<p><b>Heatmap.</b> We render a preview up to 1,600 pixels on its longest edge against white, then encode it as JPEG at quality 0.90. The colour shows the largest absolute red, green or blue channel change per pixel, saturating at 32 out of 255. This error level analysis is sensitive to resizing, JPEG encoders and texture.</p>
+<p><b>Comparison.</b> The second preview is scaled to the first preview’s dimensions. For best results use aligned images with the same framing. Differences use the same colour scale. The sample adds a hot-air balloon and saves both versions as JPEG.</p>
+<p><b>Privacy.</b> The app processes a single frame of JPEG, PNG and WebP images locally. Clear releases the previews. Only a PDF you download or a fingerprint you choose to remember persists. Reports include previews, filenames and hashes, so share them carefully. Files are limited to 15 MB and 32 megapixels. Metadata checks cover format, dimensions, size and embedded EXIF markers, without displaying GPS coordinates.</p></details>
+</main><footer><div><span>DeepSteg · Web edition by Yash Dharmal</span><a href="https://github.com/yashdharmal21/DeepSteg">Explore the Python prototype ↗</a></div></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),ctx=c=>c.getContext('2d',{willReadFrequently:true}),jpeg=c=>new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(Error('JPEG encoding failed.')),'image/jpeg',.9));
+let main=null,second=null,view='base',busy=false;
+function sunset(balloon){
+ const c=canvas(1120,700),g=ctx(c);let seed=99;const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ function grad(y,h,colors){let a=g.createLinearGradient(0,y,0,y+h);colors.forEach((k,i)=>a.addColorStop(i/(colors.length-1),k));g.fillStyle=a;g.fillRect(0,y,1120,h)}
+ function dot(x,y,r,k){g.fillStyle=k;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+ grad(0,450,['#183352','#64588c','#e08a88','#ffc886']);for(let i=0;i<130;i++)dot(rand()*1120,rand()*165,rand()*1.5,'#fffbda99');
+ g.shadowColor='#ffb569';g.shadowBlur=75;dot(370,283,77,'#ffe5ae');g.shadowBlur=0;
+ for(let i=0;i<54;i++){g.fillStyle='#ffcb963d';g.fillRect(rand()*1120,165+rand()*190,rand()*220,rand()*4)}
+ for(let j=0;j<4;j++){g.beginPath();g.moveTo(0,460);for(let x=0;x<=1124;x+=4){let y=340+j*30-(.52+.45*Math.cos(x/110+j*2))*Math.abs(x-450)*.32+Math.sin(x/49+j)*19+Math.sin(x/14)*4+rand()*6;g.lineTo(x,y)}g.lineTo(1120,460);g.fillStyle=['#945376','#62466a','#373856','#172c43'][j];g.fill()}
+ grad(450,250,['#d1898a','#635b83','#253957']);
+ for(let y=451;y<700;y++){let x=rand()*1120;g.fillStyle='#ffc7a257';g.fillRect(370+(rand()-.5)*(y-320),y,rand()*54,2);g.fillStyle='#23254644';g.fillRect(x,y,rand()*110,2)}
+ for(let i=0;i<260;i++){let x=rand()*1120,y=700-Math.pow(Math.abs(x-510)/610,2)*175+rand()*39,h=rand()*Math.abs(x-510)*.52+24;g.fillStyle='#0a1e31';g.fillRect(x-3,y-5,12,220);for(let z=0;z<6;z++){let a=y-h+z*h*.134,b=h*(.055+z*.019);g.beginPath();g.moveTo(x,a);g.lineTo(x+b,a+.38*h);g.lineTo(x-b,a+.38*h);g.fill()}}
+ if(balloon){g.save();g.translate(706,168);g.fillStyle='#53283e';g.fillRect(-12,88,24,17);g.strokeStyle='#43203a';for(let s of [-1,1]){g.beginPath();g.moveTo(s*10,93);g.lineTo(s*19,60);g.stroke()}for(let i=0;i<4;i++){let w=[71,53,32,11][i];g.fillStyle=['#762338','#fc6240','#ffbd61','#e74639'][i];g.beginPath();g.moveTo(0,-65);for(let s of [1,-1]){g.bezierCurveTo(s*w,-65,s*w,-1,s*w*.63,32);g.lineTo(s*w*.24,70);g.lineTo(0,70);g.lineTo(0,-65)}g.fill()}g.restore()}
+ return c
+}
+ctx($('thumb')).drawImage(sunset(true),0,0,160,98);
+function header(bytes){
+ const v=new DataView(bytes),s=(p,n)=>String.fromCharCode(...new Uint8Array(bytes,p,n)),size=bytes.byteLength;
+ let fmt,w,h,exif=false;
+ if(v.getUint16(0)===65496){
+ fmt='JPEG';for(let i=2;i<size-4;){if(v.getUint8(i++)!==255)break;while(v.getUint8(i)===255)i++;let tag=v.getUint8(i++);if(tag===218||tag===217)break;let n=v.getUint16(i);if(n<2||i+n>size)break;
+ if(tag===225&&n>=8&&s(i+2,6)==='Exif\0\0')exif=true;
+ if([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(tag)){w=v.getUint16(i+5);h=v.getUint16(i+3)}i+=n}
+ }else if(v.getUint32(0)===0x89504e47&&s(12,4)==='IHDR'){
+ fmt='PNG';w=v.getUint32(16);h=v.getUint32(20);for(let i=8;i+12<=size;i+=12+v.getUint32(i))if(s(i+4,4)==='eXIf')exif=true;
+ }else if(s(0,4)==='RIFF'&&s(8,4)==='WEBP'){
+ fmt='WebP';let tag=s(12,4);if(tag==='VP8X'){w=1+(v.getUint32(24,true)&16777215);h=1+(v.getUint32(27,true)&16777215);exif=!!(v.getUint8(20)&8)}
+ else if(tag==='VP8 '){w=v.getUint16(26,true)&16383;h=v.getUint16(28,true)&16383}
+ else if(tag==='VP8L'){let bits=v.getUint32(21,true);w=1+(bits&16383);h=1+((bits>>>14)&16383)}
+ }
+ if(!w||!h)throw Error('Choose a valid JPEG, PNG or WebP image.');
+ if(w*h>32e6||Math.max(w,h)>16384)throw Error('Please resize to 32 MP or less and at most 16,384 pixels per side.');
+ return {fmt,exif}
+}
+const colors=[[9,14,32],[29,104,188],[55,224,191],[255,228,105],[255,88,55]];
+function comparePixels(a,b){
+ const {width:w,height:h}=a,c=canvas(w,h),g=ctx(c);g.drawImage(b,0,0,w,h);
+ let A=ctx(a).getImageData(0,0,w,h).data,I=g.getImageData(0,0,w,h),B=I.data,total=0,count=0;
+ for(let i=0;i<A.length;i+=4){let d=Math.max(Math.abs(A[i]-B[i]),Math.abs(A[i+1]-B[i+1]),Math.abs(A[i+2]-B[i+2]));total+=d;if(d)count++;
+ let k=Math.min(4,d/8),l=Math.min(3,k|0);for(let j=0;j<3;j++)B[i+j]=colors[l][j]+(colors[l+1][j]-colors[l][j])*(k-l)}
+ g.putImageData(I,0,0);return {c,mean:(total/(w*h)).toFixed(2),count}
+}
+async function read(file,reference){
+ if(!file||file.size<32||file.size>15e6)throw Error('Choose a valid image up to 15 MB.');
+ let bytes=await file.arrayBuffer(),info=header(bytes);
+ let hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ const img=await createImageBitmap(file),w=img.width,h=img.height,r=Math.min(1,1600/Math.max(w,h));
+ const c=canvas(Math.max(1,Math.round(w*r)),Math.max(1,Math.round(h*r))),g=ctx(c);g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);img.close();
+ let out={...info,c,w,h,hash,name:file.name,size:file.size.toLocaleString('en-US')+' bytes'};
+ if(reference)out.diff=comparePixels(reference.c,c);
+ else {let resaved=await createImageBitmap(await jpeg(c));out.heat=comparePixels(c,resaved);resaved.close()}
+ return out
+}
+function preview(mode){
+ if(!main)return;
+ if(!second&&['diff','split'].includes(mode))return $('second').click();
+ view=mode;let a=main.c,c=$('screen'),g=ctx(c);c.width=a.width;c.height=a.height;
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===mode));
+ $('slide').hidden=mode!=='split';$('legend').hidden=!['heat','diff'].includes(mode);
+ let text='Original preview · '+a.width+' × '+a.height+' px. Transparent pixels are displayed on white.';
+ if(mode==='heat'){a=main.heat.c;text='JPEG recompression at 90% quality. Mean peak channel change: '+main.heat.mean+' / 255. Fine edges often appear bright.'}
+ if(mode==='diff'){a=second.diff.c;text=second.diff.count.toLocaleString()+' preview pixels differ. Mean peak channel change: '+second.diff.mean+' / 255.'}
+ g.drawImage(a,0,0);
+ if(mode==='split'){let x=Math.round(c.width*Number($('range').value)/100);g.save();g.beginPath();g.rect(x,0,c.width-x,c.height);g.clip();g.drawImage(second.c,0,0,c.width,c.height);g.restore();g.fillStyle='white';g.fillRect(x-1,0,3,c.height);text='Drag the divider to reveal each version.'}
+ $('caption').textContent=text
+}
+function known(toggle=false){
+ let key='deepsteg.v1.'+main.hash;
+ try{let saved=localStorage.getItem(key)==='1';if(toggle){if(saved)localStorage.removeItem(key);else localStorage.setItem(key,'1');saved=!saved}
+ $('known').textContent=saved?'Fingerprint saved in this browser.':'No saved match in this browser.';
+ $('remember').textContent=saved?'Forget fingerprint':'Remember fingerprint';$('remember').hidden=false}
+ catch{$('known').textContent='Local storage is unavailable.';$('remember').hidden=true}
+}
+function render(){
+ $('home').hidden=!!main;$('result').hidden=!main;$('range').value='50';$('details').replaceChildren();
+ for(let id of ['name','hash','known','otherhash','match','caption'])$(id).textContent='';
+ $('screen').width=1;$('screen').height=1;
+ if(!main)return;
+ $('name').textContent=main.name;$('hash').textContent=main.hash;known();
+ for(let [key,value] of Object.entries({'Format':main.fmt,'Dimensions':main.w+' × '+main.h,'File size':main.size,'EXIF marker':main.exif?'Present':'Not found','JPEG change':main.heat.mean+' / 255'})){
+ let row=document.createElement('div');for(let [tag,val] of [['dt',key],['dd',value]]){let el=document.createElement(tag);el.textContent=val;row.append(el)}$('details').append(row)}
+ $('compare').textContent=second?'Replace second':'Add second image';$('remove').hidden=$('otherhash').hidden=!second;
+ if(second){$('match').textContent=second.name+' · '+second.w+' × '+second.h+' · '+(main.hash===second.hash?'Identical SHA-256 hashes.':'Different file hashes.')+(main.w*second.h!==main.h*second.w?' Aspect ratios differ. The second preview is stretched for comparison.':'');$('otherhash').textContent=second.hash}
+ preview(second?'split':'base')
+}
+async function run(fn){
+ if(busy)return;busy=true;$('status').textContent='Processing locally…';document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{await fn();$('status').textContent=''}catch(e){$('status').textContent=e instanceof DOMException?'Could not read this image. Try a different file.':e.message;window.scrollTo(0,0)}
+ finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+async function loadFile(f,extra=false){if(!f)return;await run(async()=>{let a=await read(f,extra?main:null);if(extra)second=a;else{main=a;second=null}render();window.scrollTo(0,0)})}
+for(let id of ['pick','second'])$(id).onchange=e=>{let f=e.target.files[0];e.target.value='';loadFile(f,id==='second')};
+$('drop').onclick=$('next').onclick=()=>$('pick').click();$('compare').onclick=()=>$('second').click();
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};$('drop').ondragleave=()=>$('drop').classList.remove('over');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');loadFile(e.dataTransfer.files[0])};
+$('example').onclick=()=>run(async()=>{let original=await read(new File([await jpeg(sunset(false))],'Sunset.jpg',{type:'image/jpeg'})),changed=await read(new File([await jpeg(sunset(true))],'Balloon.jpg',{type:'image/jpeg'}),original);main=original;second=changed;render();window.scrollTo(0,0)});
+$('range').oninput=()=>preview('split');$('remove').onclick=()=>{second=null;render()};$('clear').onclick=()=>{main=second=null;render();$('status').textContent='';window.scrollTo(0,0)};
+$('tabs').onclick=e=>{if(e.target.dataset.view)preview(e.target.dataset.view)};
+$('remember').onclick=()=>known(true);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(main.hash);$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy hash',1600)}catch{$('status').textContent='Select the fingerprint and copy it manually.'}};
+$('guide').ontoggle=()=>{if($('guide').open)$('guide').scrollIntoView({block:'nearest'})};
+document.querySelector('a[href="#guide"]').onclick=()=>$('guide').open=true;
+async function pdf(){
+ let c=canvas(1240,1754),g=ctx(c),ink='#122437';
+ function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+ function line(t,y,size=25,color=ink,x=75,max=1090){g.font='500 '+size+'px system-ui';g.fillStyle=color;g.fillText(t,x,y,max)}
+ rect(0,0,1240,1754,'#ffffff');rect(0,0,1240,190,ink);
+ line('DeepSteg   /   Image inspection',92,50,'#ffffff');line(new Date().toISOString()+'    •    Generated on device',148,23,'#85f5d0');
+ function picture(image,title,x,y){
+ line(title,y,25,ink,x,510);rect(x,y+20,520,330,'#edf2f5');let r=Math.min(520/image.width,330/image.height);g.drawImage(image,x+(520-image.width*r)/2,y+20+(330-image.height*r)/2,image.width*r,image.height*r)}
+ function meta(a,y){line(a.name+'   ·   '+a.fmt+'   ·   '+a.w+' × '+a.h+'   ·   '+a.size+'   ·   EXIF marker '+(a.exif?'present':'not found'),y,24);line('SHA-256   '+a.hash,y+40,22,'#00634d')}
+ meta(main,250);picture(main.c,'01   Original preview',75,358);picture(main.heat.c,'02   JPEG change map',645,358);
+ line('JPEG quality 0.90   ·   Mean peak channel change '+main.heat.mean+' / 255   ·   Preview '+main.c.width+' × '+main.c.height,755,23);
+ if(second){meta(second,834);picture(second.c,'03   Second image',75,939);picture(second.diff.c,'04   Pixel differences',645,939);
+ line((main.hash===second.hash?'Matching':'Different')+' file hashes   ·   '+second.diff.count.toLocaleString()+' changed pixels   ·   Mean peak change '+second.diff.mean+' / 255',1339,23)}
+ let y=second?1415:865;
+ rect(75,y-25,1090,3,'#cbd8e1');line('Reading these results',y+32,31);['Maps show the largest absolute RGB channel change per preview pixel.','Dark blue means little change. Red means 32 levels or more out of 255.','The second preview is scaled to match the first. White replaces transparency.','Texture and recompression can cause strong differences. These results cannot','prove authenticity, tampering or AI generation.'].forEach((v,i)=>line(v,y+82+i*36,23));
+ const jpg=new Uint8Array(await (await jpeg(c)).arrayBuffer()),enc=new TextEncoder(),parts=[],offsets=[];let length=0;
+ function append(s){let b=typeof s==='string'?enc.encode(s):s;parts.push(b);length+=b.length}
+ function obj(n,s){offsets.push(length);append(n+' 0 obj\n'+s+'\nendobj\n')}
+ append('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>');
+ offsets.push(length);append('4 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');append(jpg);append('\nendstream\nendobj\n');
+ let ops='q 595 0 0 842 0 0 cm /Im Do Q';obj(5,'<< /Length '+ops.length+' >>\nstream\n'+ops+'\nendstream');
+ let start=length;append('xref\n0 6\n0000000000 65535 f \n');for(let n of offsets)append(String(n).padStart(10,'0')+' 00000 n \n');append('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}));a.download='DeepSteg-'+main.hash.slice(0,10)+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('report').onclick=()=>run(pdf);
+</script></body></html>
