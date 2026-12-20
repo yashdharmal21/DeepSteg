@@ -23,6 +23,8 @@ A match means the file matches a stored record. A crop or re-export can change t
 
 ## Project status
 
-This repository contains the local verification prototype. It expects a configured MySQL database and local image paths. Review the module-level sample code before importing it. Use disposable test images and local development credentials only.
+This repository contains the local verification prototype. It expects a local MySQL database named `deepsteg_db` with an `images` table. Set `DEEPSTEG_DB_USER` and `DEEPSTEG_DB_PASSWORD` in your shell using a dedicated development account. Keep passwords out of Git.
+
+Run `python app.py` for the web interface. For a local test, `python verify_image.py path/to/sample.jpg` checks a sample image and writes a new hash to the development database if missing. Importing the verification module does not run the sample.
 
 [Devfolio project and hackathon background](https://devfolio.co/projects/deepsteg-4db9)
